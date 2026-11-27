@@ -43,7 +43,7 @@ def test_statute_of_limitations(acc_id, expected_barred):
 
 @pytest.mark.parametrize("acc_id,expected_violation", [
     ("ACC-1011", True),   # FAP 240-day window expired April 2026
-    ("ACC-1001", False),  # Within active window
+    ("ACC-1001", True),   # 240 days from 2026-02-01 is 2026-09-29 (< 2026-11-05)
 ])
 def test_fap_501r_compliance(acc_id, expected_violation):
     account = next(a for a in ACCOUNTS if a["id"] == acc_id)
